@@ -1,14 +1,31 @@
-name: "gps"
-driver:
-  package: "romea_gps_driver"
-  executable: "serial_node"
-  parameters:
-    device: "/dev/ttyUSB1"
-    baudrate: 115200
+name: gps
+launch:
+- include:
+    file: $(find-pkg-share romea_gps_meta_bringup)/profile/romea_gps_serial_driver.launch.py
+    arg:
+    - name: device
+      value: /dev/ttyUSB1
+    - name: baudrate
+      value: '115200'
+- include:
+    file: $(find-pkg-share romea_gps_meta_bringup)/profile/localisation_plugin.launch.py
+    arg:
+    - name: wgs84_anchor_file_path
+      value: $(var wgs84_anchor_file_path)
+    - name: odom_topic
+      value: /$(var robot_namespace)/base/controller/odom
+- include:
+    file: $(find-pkg-share romea_gps_meta_bringup)/profile/gz_bridge.launch.py
+    if: $(eval "'$(var mode)' == 'simulation_gazebo'")
 configuration:
-  type: ashtech
-  model: proflex800
-  rate: 10
-geometry:
-  parent_link: "base_link"
-  xyz: [0.0, 0.0, 2.0]
+  model: proflex
+  rate: 2
+  manufacturer: ashtech
+  version: '800'
+location:
+  parent_link: base_link
+  xyz:
+  - 0.0
+  - 0.0
+  - 2.0
+records: {}

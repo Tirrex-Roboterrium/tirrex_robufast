@@ -1,21 +1,20 @@
-name: "base"
+name: base
+launch:
+- include:
+    file: $(find-pkg-share romea_mobile_base_meta_bringup)/profile/robot.launch.py
+    arg:
+    - name: joystick_topic
+      value: /robufast/joystick/joy
+    - name: joystick_configuration_file_path
+      value: $(find-pkg-share romea_joystick_utils)/config/microsoft_xbox.yaml
+- include:
+    file: $(find-pkg-share romea_mobile_base_meta_bringup)/profile/localisation_plugin.launch.py
 configuration:
-  type: robucar
-# control: not yet implemented
-#   controller_manager:
-#     update_rate: 100
-#     configuration:
-#       pkg: robucar_bringup
-#       file: config/controller_manager.yaml
-#   controller:
-#     configuration:
-#       pkg: robucar_bringup
-#       file: config/mobile_base_controller.yaml
+  manufacturer: robosoft
+  model: robucar
+  version: ''
 records:
   joint_states: true
   controller/odom: true
   controller/odometry: true
   controller/kinematic: true
-simulation:
-  initial_xyz: [1.0, 0.0, 0.0]
-  initial_rpy: [0.0, 0.0, 0.0]
